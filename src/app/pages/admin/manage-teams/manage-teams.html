@@ -1,0 +1,134 @@
+<div class="manage-page">
+  <div class="page-header">
+    <div class="header-row">
+      <div>
+        <h1 class="page-title">Manage Teams</h1>
+        <p class="page-subtitle">Add, edit, or remove World Cup teams</p>
+      </div>
+      <button class="btn-add" (click)="openAddForm()">+ Add Team</button>
+    </div>
+  </div>
+
+  @if (toastMessage()) {
+    <div class="toast" [class.toast-success]="toastType() === 'success'" [class.toast-error]="toastType() === 'error'">
+      {{ toastMessage() }}
+    </div>
+  }
+
+  @if (showForm()) {
+    <div class="form-card">
+      <h2 class="form-title">{{ editingId() !== null ? 'Edit Team' : 'Add New Team' }}</h2>
+      <form [formGroup]="teamForm" (ngSubmit)="onSubmit()" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Team Name</label>
+            <input
+              type="text"
+              formControlName="name"
+              placeholder="e.g. Brazil"
+              [class.invalid]="name.invalid && name.touched"
+            />
+            @if (name.invalid && name.touched) {
+              @if (name.errors?.['required']) {
+                <span class="field-error">Team name is required</span>
+              } @else if (name.errors?.['minlength']) {
+                <span class="field-error">Name must be at least 2 characters</span>
+              }
+            }
+          </div>
+          <div class="form-group">
+            <label>Flag Image URL</label>
+            <input
+              type="text"
+              formControlName="flagImage"
+              placeholder="https://example.com/flag.png"
+              [class.invalid]="flagImage.invalid && flagImage.touched"
+            />
+            @if (flagImage.invalid && flagImage.touched) {
+              @if (flagImage.errors?.['required']) {
+                <span class="field-error">Flag image URL is required</span>
+              }
+            }
+          </div>
+        </div>
+        @if (flagImage.value) {
+          <div class="flag-preview">
+            <span class="preview-label">Preview:</span>
+            <img [src]="flagImage.value" alt="Flag preview" class="preview-img" />
+          </div>
+        }
+        <div class="form-actions">
+          <button type="button" class="btn-cancel" (click)="cancelForm()">Cancel</button>
+          <button type="submit" class="btn-save" [disabled]="formLoading()">
+            @if (formLoading()) {
+              <span class="spinner-sm"></span> Saving...
+            } @else if (editingId() !== null) {
+              Update Team
+            } @else {
+              Add Team
+            }
+          </button>
+        </div>
+      </form>
+    </div>
+  }
+
+  @if (confirmDeleteId() !== null) {
+    <div class="modal-overlay" (click)="cancelDelete()">
+      <div class="modal-box" (click)="$event.stopPropagation()">
+        <h3>Delete Team?</h3>
+        <p>This action cannot be undone. Are you sure?</p>
+        <div class="modal-actions">
+          <button class="btn-modal-cancel" (click)="cancelDelete()">Cancel</button>
+          <button class="btn-modal-delete" (click)="deleteTeam(confirmDeleteId()!)">Delete</button>
+        </div>
+      </div>
+    </div>
+  }
+
+  @if (loading()) {
+    <div class="loading-state">
+      <div class="loading-spinner-large"></div>
+      <p>Loading teams...</p>
+    </div>
+  } @else if (teams().length === 0) {
+    <div class="empty-state">
+      <p>No teams yet. Add your first team!</p>
+    </div>
+  } @else {
+    <div class="table-wrapper">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Flag</th>
+            <th>Team Name</th>
+            <th style="text-align:right">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (team of teams(); track team.id; let i = $index) {
+            <tr>
+              <td class="idx-cell">{{ i + 1 }}</td>
+              <td class="flag-cell">
+                <img [src]="team.flagImage" [alt]="team.name" class="table-flag"
+                  onerror="this.style.display='none'" />
+              </td>
+              <td class="name-cell">{{ team.name }}</td>
+              <td class="actions-cell">
+                <button class="btn-edit" (click)="openEditForm(team)">Edit</button>
+                <button class="btn-delete" (click)="confirmDelete(team.id)" [disabled]="deleteLoading() === team.id">
+                  @if (deleteLoading() === team.id) {
+                    <span class="spinner-sm-dark"></span>
+                  } @else {
+                    Delete
+                  }
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

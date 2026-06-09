@@ -1,0 +1,48 @@
+<div class="admin-page">
+  <div class="page-header">
+    <h1 class="page-title">All Votes</h1>
+    <p class="page-subtitle">Every vote cast by registered users</p>
+  </div>
+
+  @if (loading()) {
+    <div class="loading-state">
+      <div class="loading-spinner-large"></div>
+      <p>Loading votes...</p>
+    </div>
+  } @else if (errorMessage()) {
+    <div class="error-state">{{ errorMessage() }}</div>
+  } @else if (votes().length === 0) {
+    <div class="empty-state">
+      <p>No votes have been cast yet.</p>
+    </div>
+  } @else {
+    <div class="count-badge">{{ votes().length }} vote{{ votes().length !== 1 ? 's' : '' }} total</div>
+    <div class="table-wrapper">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>User</th>
+            <th>Team</th>
+            <th>Voted At</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (vote of votes(); track vote.id; let i = $index) {
+            <tr>
+              <td class="idx-cell">{{ i + 1 }}</td>
+              <td class="user-cell">
+                <span class="user-avatar">{{ vote.user.charAt(0).toUpperCase() }}</span>
+                {{ vote.user }}
+              </td>
+              <td>
+                <span class="team-tag">{{ vote.team }}</span>
+              </td>
+              <td class="date-cell">{{ vote.votedAt | date: 'MMM d, y, h:mm a' }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

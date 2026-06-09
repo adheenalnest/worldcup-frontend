@@ -1,0 +1,74 @@
+<div class="teams-page">
+  <div class="page-header">
+    @if (isAdmin()) {
+      <h1 class="page-title">World Cup 2026 Teams</h1>
+      <p class="page-subtitle">All participating teams — view only</p>
+      <div class="admin-notice">You are viewing as Admin. Voting is not available for admin accounts.</div>
+    } @else {
+      <h1 class="page-title">Choose Your Champion</h1>
+      <p class="page-subtitle">Select the team you believe will win the FIFA World Cup 2026</p>
+      @if (myVote()) {
+        <div class="voted-banner">
+          You voted for <strong>{{ myVote()!.teamName }}</strong>
+        </div>
+      }
+    }
+  </div>
+
+  @if (errorMessage()) {
+    <div class="alert alert-error">{{ errorMessage() }}</div>
+  }
+
+  @if (successMessage()) {
+    <div class="alert alert-success">{{ successMessage() }}</div>
+  }
+
+  @if (loading()) {
+    <div class="loading-state">
+      <div class="loading-spinner-large"></div>
+      <p>Loading teams...</p>
+    </div>
+  } @else {
+    @if (teams().length === 0) {
+      <div class="empty-state">
+        <p>No teams available yet.</p>
+      </div>
+    } @else {
+      <div class="teams-grid">
+        @for (team of teams(); track team.id) {
+          <div
+            class="team-card"
+            [class.voted]="!isAdmin() && isVotedTeam(team.id)"
+            [class.has-voted]="!isAdmin() && myVote() !== null"
+          >
+            @if (!isAdmin() && isVotedTeam(team.id)) {
+              <div class="voted-badge">Your Vote</div>
+            }
+            <div class="team-flag">
+              <img [src]="team.flagImage" [alt]="team.name" class="flag-img"
+                onerror="this.style.display='none'" />
+            </div>
+            <div class="team-info">
+              <h3 class="team-name">{{ team.name }}</h3>
+            </div>
+            @if (!isAdmin()) {
+              <div class="team-action">
+                @if (!myVote()) {
+                  <button class="btn-vote" (click)="vote(team.id)" [disabled]="voteLoading() !== null">
+                    @if (voteLoading() === team.id) {
+                      <span class="spinner-sm"></span> Voting...
+                    } @else {
+                      Vote
+                    }
+                  </button>
+                } @else if (isVotedTeam(team.id)) {
+                  <div class="voted-label">Voted</div>
+                }
+              </div>
+            }
+          </div>
+        }
+      </div>
+    }
+  }
+</div>

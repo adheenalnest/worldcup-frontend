@@ -1,0 +1,60 @@
+<div class="results-page">
+  <div class="page-header">
+    <h1 class="page-title">World Cup Results</h1>
+    <p class="page-subtitle">Live vote counts from fans around the world</p>
+  </div>
+
+  @if (loading()) {
+    <div class="loading-state">
+      <div class="loading-spinner-large"></div>
+      <p>Loading results...</p>
+    </div>
+  } @else if (hidden()) {
+    <div class="hidden-state">
+      <div class="lock-icon">Results Hidden</div>
+      <h2>Results Not Yet Revealed</h2>
+      <p>Results will be revealed by the Admin once voting ends.</p>
+      <p class="sub-text">Check back later to see who is winning.</p>
+      <button class="btn-refresh" (click)="loadResults()">Check Again</button>
+    </div>
+  } @else if (errorMessage()) {
+    <div class="error-state">
+      <p>{{ errorMessage() }}</p>
+      <button class="btn-refresh" (click)="loadResults()">Try Again</button>
+    </div>
+  } @else if (results().length === 0) {
+    <div class="empty-state">
+      <p>No votes have been cast yet.</p>
+    </div>
+  } @else {
+    <div class="stats-banner">
+      Total Votes Cast: <strong>{{ totalVotes() }}</strong>
+    </div>
+
+    <div class="results-list">
+      @for (result of sortedResults(); track result.teamId; let i = $index) {
+        <div class="result-row" [class.top-three]="i < 3">
+          <div class="rank">
+            <span class="rank-num">{{ i + 1 }}</span>
+          </div>
+          <div class="team-name">{{ result.teamName }}</div>
+          <div class="bar-area">
+            <div class="bar-track">
+              <div
+                class="bar-fill"
+                [style.width.%]="getBarWidth(result.voteCount)"
+                [class.gold]="i === 0"
+                [class.silver]="i === 1"
+                [class.bronze]="i === 2"
+              ></div>
+            </div>
+            <span class="vote-count">{{ result.voteCount }} vote{{ result.voteCount !== 1 ? 's' : '' }}</span>
+          </div>
+          <div class="percentage">
+            {{ totalVotes() > 0 ? (result.voteCount / totalVotes() * 100).toFixed(1) : '0.0' }}%
+          </div>
+        </div>
+      }
+    </div>
+  }
+</div>

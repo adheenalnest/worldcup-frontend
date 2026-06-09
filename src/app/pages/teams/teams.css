@@ -1,0 +1,157 @@
+.teams-page {
+  min-height: 100vh;
+  padding: 80px 1.5rem 3rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.page-header { text-align: center; margin-bottom: 2rem; }
+
+.page-title { font-size: clamp(1.5rem, 3vw, 2.2rem); font-weight: 700; color: #111827; margin: 0 0 0.4rem; }
+
+.page-subtitle { color: #6b7280; font-size: 0.95rem; margin: 0 0 1rem; }
+
+.admin-notice {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1d4ed8;
+  padding: 0.5rem 1.25rem;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  margin-top: 0.5rem;
+}
+
+.voted-banner {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  color: #16a34a;
+  padding: 0.5rem 1.25rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  margin-top: 0.5rem;
+}
+
+.alert {
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+  font-size: 0.88rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: 480px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.alert-error { background: #fef2f2; border: 1px solid #fecaca; color: #dc2626; }
+.alert-success { background: #f0fdf4; border: 1px solid #bbf7d0; color: #16a34a; }
+
+.loading-state { display: flex; flex-direction: column; align-items: center; padding: 4rem; gap: 1rem; color: #6b7280; }
+
+.loading-spinner-large {
+  width: 40px; height: 40px;
+  border: 3px solid #e5e7eb;
+  border-top-color: #2563eb;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.empty-state { text-align: center; padding: 4rem; color: #9ca3af; }
+.empty-icon { font-size: 2.5rem; display: block; margin-bottom: 0.75rem; }
+
+.teams-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 1rem;
+}
+
+.team-card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 1.25rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  text-align: center;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  position: relative;
+}
+
+.team-card:hover:not(.has-voted) { border-color: #93c5fd; box-shadow: 0 2px 8px rgba(37,99,235,0.09); }
+
+.team-card.voted {
+  border-color: #2563eb;
+  background: #eff6ff;
+}
+
+.voted-badge {
+  position: absolute;
+  top: 0.5rem; right: 0.5rem;
+  background: #2563eb;
+  color: #fff;
+  font-size: 0.67rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 6px;
+}
+
+.team-flag {
+  width: 80px; height: 54px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #f3f4f6;
+  border: 1px solid #e5e7eb;
+  flex-shrink: 0;
+}
+
+.flag-img { width: 100%; height: 100%; object-fit: cover; }
+
+.team-name { font-size: 0.93rem; font-weight: 600; color: #111827; margin: 0; }
+
+.team-action { width: 100%; }
+
+.btn-vote {
+  width: 100%;
+  padding: 0.5rem 0;
+  background: #2563eb;
+  color: #fff;
+  border: none;
+  border-radius: 7px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+}
+
+.btn-vote:hover:not(:disabled) { background: #1d4ed8; }
+.btn-vote:disabled { opacity: 0.65; cursor: not-allowed; }
+
+.voted-label { text-align: center; padding: 0.5rem 0; color: #2563eb; font-size: 0.85rem; font-weight: 600; }
+
+.spinner-sm {
+  width: 12px; height: 12px;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  display: inline-block;
+}
+
+@media (max-width: 480px) {
+  .teams-grid { grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); }
+}

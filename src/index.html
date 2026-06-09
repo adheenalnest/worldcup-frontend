@@ -2,10 +2,32 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>FootballUi</title>
+  <title>WorldCup 2026 — Vote for Your Champion</title>
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="FIFA World Cup 2026 Fan Voting — Cast your vote for the team you believe will win the World Cup!">
+  <meta name="theme-color" content="#0a0e2e">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    /* Critical inline styles for initial page load */
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #0a0e2e;
+      color: white;
+    }
+    /* Prevent flash of unstyled content */
+    app-root:empty::before {
+      content: '';
+      display: block;
+    }
+  </style>
 </head>
 <body>
   <app-root></app-root>

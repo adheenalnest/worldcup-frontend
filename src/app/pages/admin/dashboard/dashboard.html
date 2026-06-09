@@ -1,0 +1,95 @@
+<div class="dashboard-page">
+  <div class="page-header">
+    <h1 class="page-title">Admin Dashboard</h1>
+    <p class="page-subtitle">World Cup 2026 — Control Center</p>
+  </div>
+
+  @if (statusMessage()) {
+    <div class="alert" [class.alert-success]="statusType() === 'success'" [class.alert-error]="statusType() === 'error'">
+      {{ statusMessage() }}
+    </div>
+  }
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-label-top">Total Teams</div>
+      <div class="stat-value">{{ totalTeams() }}</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label-top">Registered Users</div>
+      <div class="stat-value">{{ totalUsers() }}</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label-top">Total Votes</div>
+      <div class="stat-value">{{ totalVotes() }}</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label-top">Results Status</div>
+      <div class="reveal-status">{{ resultsHidden() ? 'Hidden' : 'Revealed' }}</div>
+      <button
+        class="btn-reveal"
+        [class.hide-btn]="!resultsHidden()"
+        (click)="toggleReveal()"
+        [disabled]="revealLoading()"
+      >
+        @if (revealLoading()) {
+          <span class="spinner-sm"></span> Processing...
+        } @else if (resultsHidden()) {
+          Reveal Results
+        } @else {
+          Hide Results
+        }
+      </button>
+    </div>
+  </div>
+
+  <div class="quick-links-section">
+    <h2 class="section-title">Quick Actions</h2>
+    <div class="quick-links">
+      <a routerLink="/admin/manage-teams" class="quick-link-card">
+        <span class="ql-title">Manage Teams</span>
+        <span class="ql-desc">Add, edit or remove teams</span>
+      </a>
+      <a routerLink="/admin/users" class="quick-link-card">
+        <span class="ql-title">View Users</span>
+        <span class="ql-desc">Browse registered users</span>
+      </a>
+      <a routerLink="/admin/votes" class="quick-link-card">
+        <span class="ql-title">View Votes</span>
+        <span class="ql-desc">See all cast votes</span>
+      </a>
+    </div>
+  </div>
+
+  @if (results().length > 0) {
+    <div class="results-section">
+      <h2 class="section-title">Live Vote Standings</h2>
+      <div class="results-table-wrapper">
+        <table class="results-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Team</th>
+              <th>Votes</th>
+              <th style="min-width: 160px;">Distribution</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (result of results(); track result.teamId; let i = $index) {
+              <tr>
+                <td class="rank-cell">{{ i + 1 }}</td>
+                <td class="team-cell">{{ result.teamName }}</td>
+                <td class="votes-cell">{{ result.voteCount }}</td>
+                <td class="bar-cell">
+                  <div class="mini-bar-track">
+                    <div class="mini-bar-fill" [style.width.%]="getBarWidth(result.voteCount)"></div>
+                  </div>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  }
+</div>
